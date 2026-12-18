@@ -10,15 +10,14 @@ namespace RingSoft.ChurchLogix
     /// </summary>
     public partial class StaffPersonLoginWindow : IStaffLoginView
     {
-        public StaffPersonLoginWindow(int staffPersonId)
+        public StaffPersonLoginWindow(int staffPersonId, bool demo)
         {
             InitializeComponent();
-            Loaded += (sender, args) => ViewModel.Initialize(this, staffPersonId);
-            //if (staffPersonId > 0)
-            //{
-            //    UserControl.IsEnabled = false;
-            //}
-
+            Loaded += (sender, args) => ViewModel.Initialize(this, staffPersonId, demo);
+            if (staffPersonId > 0 && !demo)
+            {
+                UserControl.IsEnabled = false;
+            }
         }
 
         public void CloseWindow()

@@ -15,7 +15,7 @@ namespace RingSoft.ChurchLogix.Library.ViewModels
     {
         bool ChangeChurch();
 
-        bool LoginStaffPerson(int staffPersonId = 0);
+        bool LoginStaffPerson(int staffPersonId = 0, bool demo = false);
 
         void CloseWindow();
 
@@ -230,7 +230,7 @@ namespace RingSoft.ChurchLogix.Library.ViewModels
                     {
                         defaultUserId = 1;
                     }
-                    loadVm = view.LoginStaffPerson(defaultUserId);
+                    loadVm = view.LoginStaffPerson(defaultUserId, true);
                     if (loadVm)
                     {
                         StaffPersonAutoFillValue = AppGlobals.LoggedInStaffPerson.GetAutoFillValue();

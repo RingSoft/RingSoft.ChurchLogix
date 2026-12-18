@@ -60,16 +60,18 @@ namespace RingSoft.ChurchLogix.Library.ViewModels
 
         private bool _initializing;
         private int _initStaffPersonId = 0;
+        private bool _demo = false;
 
         public StaffLoginViewModel()
         {
             OkCommand = new RelayCommand(OnOk);
         }
-        public void Initialize(IStaffLoginView view, int staffPersonId)
+        public void Initialize(IStaffLoginView view, int staffPersonId, bool demo)
         {
             _initializing = true;
             View = view;
             _initStaffPersonId = staffPersonId;
+            _demo = demo;
             StaffPersonAutoFillSetup = new AutoFillSetup(AppGlobals.LookupContext.StaffLookup);
             StaffPersonAutoFillSetup.AllowLookupAdd = StaffPersonAutoFillSetup.AllowLookupView = false;
 
@@ -135,12 +137,12 @@ namespace RingSoft.ChurchLogix.Library.ViewModels
                 }
             }
 
-            //if (_initStaffPersonId > 0)
-            //{
-            //    DialogResult = true;
-            //    View.CloseWindow();
-            //    return;
-            //}
+            if (_initStaffPersonId > 0)
+            {
+                DialogResult = true;
+                View.CloseWindow();
+                return;
+            }
 
             AppGlobals.LoggedInStaffPerson = staffPerson;
             SystemGlobals.UserName = staffPerson.Name;

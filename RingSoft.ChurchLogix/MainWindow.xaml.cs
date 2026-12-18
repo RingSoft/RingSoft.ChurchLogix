@@ -104,9 +104,9 @@ namespace RingSoft.ChurchLogix
 
         }
 
-        public bool LoginStaffPerson(int staffPersonId = 0)
+        public bool LoginStaffPerson(int staffPersonId = 0, bool demo = false)
         {
-            var staffPersonLoginWindow = new StaffPersonLoginWindow(staffPersonId) { Owner = this };
+            var staffPersonLoginWindow = new StaffPersonLoginWindow(staffPersonId, demo) { Owner = this };
             staffPersonLoginWindow.ShowDialog();
             if (staffPersonLoginWindow.ViewModel.DialogResult)
             {
