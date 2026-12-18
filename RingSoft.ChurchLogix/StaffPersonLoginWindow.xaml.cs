@@ -14,10 +14,10 @@ namespace RingSoft.ChurchLogix
         {
             InitializeComponent();
             Loaded += (sender, args) => ViewModel.Initialize(this, staffPersonId);
-            if (staffPersonId > 0)
-            {
-                UserControl.IsEnabled = false;
-            }
+            //if (staffPersonId > 0)
+            //{
+            //    UserControl.IsEnabled = false;
+            //}
 
         }
 

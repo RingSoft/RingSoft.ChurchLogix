@@ -225,7 +225,12 @@ namespace RingSoft.ChurchLogix.Library.ViewModels
 
                 if (query.Any())
                 {
-                    loadVm = view.LoginStaffPerson();
+                    var defaultUserId = 0;
+                    if (AppGlobals.LoggedInChurch.Id == 1)
+                    {
+                        defaultUserId = 1;
+                    }
+                    loadVm = view.LoginStaffPerson(defaultUserId);
                     if (loadVm)
                     {
                         StaffPersonAutoFillValue = AppGlobals.LoggedInStaffPerson.GetAutoFillValue();

@@ -135,12 +135,12 @@ namespace RingSoft.ChurchLogix.Library.ViewModels
                 }
             }
 
-            if (_initStaffPersonId > 0)
-            {
-                DialogResult = true;
-                View.CloseWindow();
-                return;
-            }
+            //if (_initStaffPersonId > 0)
+            //{
+            //    DialogResult = true;
+            //    View.CloseWindow();
+            //    return;
+            //}
 
             AppGlobals.LoggedInStaffPerson = staffPerson;
             SystemGlobals.UserName = staffPerson.Name;

@@ -110,10 +110,10 @@ namespace RingSoft.ChurchLogix
             staffPersonLoginWindow.ShowDialog();
             if (staffPersonLoginWindow.ViewModel.DialogResult)
             {
-                if (staffPersonId > 0)
-                {
-                    return true;
-                }
+                //if (staffPersonId > 0)
+                //{
+                //    return true;
+                //}
 
                 MakeMenu();
             }
